@@ -1,125 +1,330 @@
-# APEX RACING
+# 🏎️ APEX RACING — Formula 1
 
-An interactive Formula 1 educational and showcase website built around a live procedural 3D 2026-generation Formula 1 car using HTML5, CSS3, Vanilla JavaScript, and Three.js.
+\<p align="center">   \<strong>Explore the machine. Understand the engineering. Experience the race.\</strong> \</p>
 
-## Project Overview
+\<p align="center">   \<a href="[https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)">     \<img src="[https://img.shields.io/badge/🌐\_LIVE_DEMO-Visit_Apex_Racing-E10600?style=for-the-badge](https://img.shields.io/badge/🌐_LIVE_DEMO-Visit_Apex_Racing-E10600?style=for-the-badge)" alt="Visit Live Website">   \</a>   \<a href="[https://github.com/Aaryan08-web/APEX_RACING_F1](https://github.com/Aaryan08-web/APEX_RACING_F1)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">   \</a> \</p>
 
-Apex Racing pairs a scroll-choreographed 3D Formula 1 car with concise technical guides, championship tables, calendar data, and interactive experiences. Visitors can inspect car components, toggle active aerodynamics and power-unit X-ray views, simulate a pit stop, repaint team liveries, capture live 3D snapshots, test their reaction time at the start lights, and rate the experience locally in their browser.
+---
 
-## Features
+## 🏁 About the Project
 
-- **Start-light intro**: Five-red-light launch sequence with a skip button and `prefers-reduced-motion` support.
-- **Interactive 3D Formula 1 car**: Procedural 2026 single-seater with smooth scroll-driven camera transitions across chapters.
-- **Car anatomy & component exploration**: Nine selectable parts (`Front wing`, `Nose and chassis`, `Halo`, `Engine cover`, `Sidepods`, `Floor`, `Rear wing`, `Wheels`, `Suspension`) with mesh highlighting and targeted camera framing.
-- **Aerodynamics visualization**: Corner mode vs. Straight mode wing-flap actuation, illustrated downforce/drag bars, and animated 3D airflow streaks.
-- **Power Unit visualization**: Component breakdowns (`V6 engine`, `Turbocharger`, `MGU-K`, `Battery`, `Gearbox`) paired with toggleable X-ray chassis transparency.
-- **Tyre compounds & pit-stop experience**: Interactive selection across five Pirelli compound colours (`Soft`, `Medium`, `Hard`, `Intermediate`, `Full wet`) and a timed pit-stop wheel-swap animation.
-- **Race weekend guide**: Grand Prix vs. Sprint schedules, qualifying elimination format, points distribution, and track flags.
-- **Team liveries**: Eleven 2026 teams with instant procedural livery repainting and driver/power-unit details.
-- **Season standings**: 2026 Drivers' (top 10 or all 25) and Constructors' standings tables.
-- **Racing calendar**: 24-round 2027 schedule with a Sprint-weekend filter and next-race countdown.
-- **Formula 1 history**: Decade-filtered World Champions table since 1950 and key regulation milestones.
-- **Interactive 3D gallery**: Six live renders captured directly from the active team livery with a keyboard-accessible lightbox (`Previous`, `Next`, `Close`, `Escape`).
-- **360° Studio**: Full-screen orbit inspection with mouse drag, touch pinch/drag, scroll zoom, arrow-key rotation, team swatches, active aero toggle, X-ray toggle, and auto-rotate.
-- **Start-lights reaction-time game**: Randomized five-red-light sequence, jump-start detection, and device-local best time tracking.
-- **Synthesized engine sound**: Opt-in Web Audio API three-oscillator engine synth synchronized to scroll speed, aerodynamics mode, and start-light arming (off by default), plus start-light tone cues.
-- **Local five-star rating system**: Client-side 1–5 star rating stored in `localStorage` with keyboard navigation, overwrite/update support, and honest storage-failure handling, followed by the creator signature (`DESIGNED & DEVELOPED BY AASHISH CHIPPA`).
+**Apex Racing** is an interactive Formula 1 educational and visualization website designed to make the engineering, technology, teams, rules, and history of Formula 1 easier to explore.
 
-## Technology Stack
+Instead of presenting information through static articles, Apex Racing combines interactive 3D visualizations, animations, engineering explanations, racing data, and hands-on experiences to create an immersive Formula 1 learning environment.
 
-- **HTML5**: Semantic document landmarks, accessible ARIA roles, and deferred classic script loading.
-- **CSS3**: Design tokens, responsive grid/flex layouts, `Saira`, `Titillium Web`, and `Orbitron` typography, and reduced-motion rules.
-- **Vanilla JavaScript (ES2020+)**: Modular IIFE architecture under `window.Apex` requiring no bundler or runtime dependencies.
-- **Three.js (r149)**: Locally bundled (`js/lib/three.min.js`) procedural car geometry, PMREM environment, shadows, and WebGL rendering.
-- **Web Audio API**: Synthesized engine revving and reaction-game start-light tones.
-- **LocalStorage API**: Device-local persistence for the five-star rating (`apex-rating`) and reaction-game best time (`lightsout-best`).
+Explore a Formula 1 car, understand how aerodynamics works, discover the power unit, learn about tyre compounds and pit stops, explore teams and championships, and experience interactive racing features — all in one website.
 
-## Project Structure
+**The goal:** Make Formula 1 engineering and racing technology engaging, interactive, and accessible.
+
+🔗 **Explore the live website:** [https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)
+
+---
+
+## ✨ Key Features
+
+### 🚘 1. Interactive 3D Formula 1 Car
+
+- Explore a procedurally constructed 3D Formula 1 car.
+- Discover individual car components and their functions.
+- Understand the engineering behind different parts of the machine.
+- Interact with the 3D scene and explore the vehicle.
+
+### 🌬️ 2. Aerodynamics Visualization
+
+- Explore the relationship between downforce and drag.
+- Switch between Corner Mode and Straight Mode.
+- Understand how adjustable aerodynamic elements influence performance.
+- Learn about the aerodynamic concepts behind modern Formula 1 cars.
+
+### ⚡ 3. Power Unit Exploration
+
+- Discover the major components of a Formula 1 hybrid power unit.
+- Explore the interaction between combustion and electrical power.
+- Use the X-ray visualization to examine the power unit.
+
+### 🛞 4. Tyres and Pit Stops
+
+- Explore different tyre compounds.
+- Understand tyre characteristics and racing applications.
+- Experience an interactive pit-stop visualization.
+- Learn about tyre strategies and race regulations.
+
+### 🏎️ 5. Race Weekend Experience
+
+- Understand Grand Prix and Sprint weekend formats.
+- Explore qualifying sessions and race structures.
+- Learn about racing flags, regulations, and championship points.
+
+### 🏆 6. Teams and Drivers
+
+- Explore the Formula 1 team lineup.
+- Discover driver and team information.
+- Switch between team colours and visualize different liveries.
+
+*Team colours are representative visualizations and are not official team liveries.*
+
+### 📊 7. Season Standings
+
+- Explore the 2026 Formula 1 championship standings included in the project data.
+- Switch between Drivers' and Constructors' standings.
+- Discover championship results and performance information.
+
+### 📅 8. Racing Calendar
+
+- Explore the Formula 1 race calendar.
+- Discover Grand Prix rounds and Sprint weekends.
+- Navigate the season schedule.
+
+### 📜 9. Formula 1 History
+
+- Explore historical Formula 1 champions.
+- Discover championship records and achievements.
+- Learn about important moments in Formula 1 history.
+
+### 🖼️ 10. Interactive 3D Gallery
+
+- Explore different views of the 3D Formula 1 car.
+- Generate visual snapshots from the active 3D model.
+- Open images through an interactive lightbox.
+- Navigate between gallery views.
+
+### 🔄 11. 360° Studio
+
+- Explore the Formula 1 car in an interactive 3D environment.
+- Rotate the car to inspect different angles.
+- Use zoom and camera controls.
+- Experience the vehicle through an immersive studio interface.
+
+### 🟢 12. Start Line Reaction Game
+
+- Experience a Formula 1-inspired starting-light sequence.
+- React when all five red lights go out.
+- Measure your reaction time.
+- Save your personal best locally in your browser.
+
+### 🔊 13. Synthesized Engine Sound
+
+- Experience a procedurally synthesized engine sound using the Web Audio API.
+- Engine behavior responds to scrolling and the existing interaction logic.
+- Sound is off by default and can be controlled through the website interface.
+
+### ⭐ 14. Visitor Rating
+
+- Submit a five-star experience rating.
+- Restore your previous rating on future visits.
+- Change your rating whenever you want.
+- Store ratings locally in your browser.
+
+**Privacy note:** Ratings are stored only on the visitor's device. They are not sent to a server or collected centrally by the website owner.
+
+---
+
+## 🛠️ Technology Stack
+
+Apex Racing is built using a lightweight frontend architecture without a backend or build system.
+
+| Technology           | Purpose                                              |
+| -------------------- | ---------------------------------------------------- |
+| HTML5                | Website structure and semantic content               |
+| CSS3                 | Styling, responsive layouts, and animations          |
+| JavaScript (Vanilla) | Interactive functionality and application logic      |
+| Three.js             | Interactive 3D car and visualization                 |
+| Web Audio API        | Procedurally synthesized engine sound                |
+| LocalStorage API     | Local rating and reaction-game best-time persistence |
+| Vercel               | Static website hosting and deployment                |
+| Git & GitHub         | Version control and source-code hosting              |
+
+**3D Library:** Three.js r149
+
+---
+
+## 📁 Project Structure
 
 ```text
-Apex-Racing/
-├── .gitignore
+APEX_RACING_F1/
+│
 ├── index.html
 ├── README.md
+├── .gitignore
+│
 ├── assets/
 │   └── fonts/
 │       └── orbitron/
-│           ├── OFL.txt
-│           └── Orbitron-VariableFont_wght.ttf
+│           ├── Orbitron-VariableFont_wght.ttf
+│           └── OFL.txt
+│
 ├── css/
 │   ├── fonts.css
 │   └── style.css
+│
 └── js/
     ├── app.js
+    │
     ├── core/
     │   └── utils.js
+    │
     ├── data/
     │   └── data.js
+    │
     ├── features/
     │   ├── gallery.js
     │   ├── rating.js
     │   ├── reaction-game.js
     │   └── sections.js
+    │
     ├── lib/
-    │   ├── three.LICENSE.txt
-    │   └── three.min.js
+    │   ├── three.min.js
+    │   └── three.LICENSE.txt
+    │
     └── three/
         ├── car.js
         └── stage.js
 ```
 
-## Getting Started
+### Architecture Overview
 
-No `npm install`, package manager, or build step is required.
+- **index.html:** Main website entry point and content structure.
+- **css/:** Typography, visual styling, responsive layouts, and animations.
+- **js/app.js:** Application initialization and integration of feature modules.
+- **js/core/:** Shared utilities, browser storage, and common functionality.
+- **js/data/:** Structured Formula 1 content and datasets.
+- **js/features/:** Independent interactive website features.
+- **js/lib/:** Locally bundled third-party JavaScript libraries.
+- **js/three/:** Three.js car construction and 3D scene management.
+- **assets/:** Local fonts and other static resources.
 
-1. Clone the repository:
+---
+
+## 🚀 Getting Started
+
+You can run Apex Racing locally without installing a JavaScript framework or package manager.
+
+### Prerequisites
+
+- A modern web browser.
+- Git.
+- A local development server (recommended).
+
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd Apex-Racing
+git clone https://github.com/Aaryan08-web/APEX_RACING_F1.git
 ```
 
-2. Run with any static HTTP server from the project root (recommended):
+### 2. Navigate to the project
 
 ```bash
-python -m http.server 4173 --bind 127.0.0.1
+cd APEX_RACING_F1
 ```
 
-3. Open `http://127.0.0.1:4173/` in your browser. You can also open `index.html` directly in a browser since scripts are loaded via classic `<script defer>` tags with relative paths.
+### 3. Run the website
 
-## Live Demo
+You can open `index.html` directly in your browser, or use a local development server.
 
-- **Vercel Deployment**: `DEPLOYED_VERCEL_URL_PENDING` (deploy directly from the repository root with Framework Preset `Other` and no build command).
+For example, with the VS Code Live Server extension:
 
-## Screenshots
+1. Open the project folder in VS Code.
+2. Install the Live Server extension if needed.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
 
-- `[Screenshot Placeholder: Hero & 3D Car Overview — desktop]`
-- `[Screenshot Placeholder: Interactive Anatomy & Aero Straight Mode — desktop]`
-- `[Screenshot Placeholder: 360° Studio & Live Render Gallery — desktop]`
-- `[Screenshot Placeholder: Mobile Layout & Start-Lights Reaction Game — 390x844]`
+The website should open in your browser.
 
-## Browser Compatibility
+**No npm installation, dependency installation, compilation, or build command is required.**
 
-- **Verified**: Desktop **Google Chrome** and **Microsoft Edge (136)**, plus mobile/tablet viewports (`320×700` to `1920×1080`) tested via Chrome DevTools device emulation.
-- **Not yet tested**: Mozilla Firefox, Apple Safari (macOS/iOS), and physical mobile/tablet hardware.
-- **WebGL fallback**: If WebGL is unavailable, `body.nogl` activates automatically and all educational guides, standings, calendar, history, reaction game, and rating controls remain usable.
+---
 
-## Storage and Privacy
+## 🌐 Live Deployment
 
-- Apex Racing has **no backend, database, analytics tracker, or remote API**.
-- The five-star rating (`apex-rating`) is stored **locally in your browser's `localStorage`**. The website owner does not receive or collect individual visitor ratings.
-- The reaction game's best time (`lightsout-best`) is also stored locally in `localStorage` when available.
-- If `localStorage` is disabled or blocked, the rating selector still functions for the current page session and clearly informs you that the rating could not be saved locally. Clearing browser site data removes saved values.
+Apex Racing is deployed on Vercel.
 
-## Credits and Licenses
+\<p align="center">   \<a href="[https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)">     \<img src="[https://img.shields.io/badge/OPEN_APEX_RACING-E10600?style=for-the-badge&logo=vercel&logoColor=white](https://img.shields.io/badge/OPEN_APEX_RACING-E10600?style=for-the-badge\&logo=vercel\&logoColor=white)" alt="Open Apex Racing">   \</a> \</p>
 
-- **Three.js (r149)** — MIT License ([js/lib/three.LICENSE.txt](js/lib/three.LICENSE.txt))
-- **Orbitron Font** — SIL Open Font License ([assets/fonts/orbitron/OFL.txt](assets/fonts/orbitron/OFL.txt))
-- **Saira & Titillium Web Fonts** — SIL Open Font License (embedded as WOFF2 in [css/fonts.css](css/fonts.css))
-- **Disclaimer**: Unofficial Formula 1 educational fan project. Not affiliated with or endorsed by Formula 1, the FIA, or any constructor.
+**Production URL:** [https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)
 
-## Future Improvements
+**Hosting:** Vercel
 
-- Test and verify rendering/audio across Firefox, Safari, and physical iOS/Android devices.
-- Capture and embed live screenshots once deployed.
-- Optional server-side feedback aggregation if a backend endpoint is added in the future.
+**Deployment type:** Static website
+
+The project is connected to GitHub for source control and deployment updates.
+
+---
+
+## 🧪 Testing and Quality Assurance
+
+The final release audit included:
+
+- JavaScript syntax validation across all application scripts.
+- Local HTML, CSS, JavaScript, and font resource verification.
+- Browser console and runtime error checks.
+- Three.js rendering and WebGL verification.
+- Interactive feature regression testing.
+- Rating persistence, overwrite, and storage-failure testing.
+- Reaction-game best-time persistence testing.
+- Synthesized engine sound behavior testing.
+- Responsive layout testing across nine viewport sizes.
+- Keyboard interaction and accessibility checks.
+- GitHub repository and Vercel deployment-readiness check
+
+|   |   |
+| - | - |
+
+---
+
+## 🔐 Storage and Privacy
+
+Apex Racing is a frontend-only project.
+
+- No backend server is required.
+- No database is required.
+- Visitor ratings are stored locally using the browser's LocalStorage API.
+- Reaction-game best times are stored locally.
+- Ratings are not transmitted to the website owner.
+- Clearing browser storage may remove saved ratings and personal bests.
+
+The website does not provide a central rating or visitor-feedback dashboard.
+
+---
+
+## 📜 Credits and Licenses
+
+This project uses locally bundled third-party resources.
+
+- **Three.js:** Used for 3D graphics and visualization. Distributed with its MIT license in `js/lib/three.LICENSE.txt`.
+- **Orbitron:** Font distributed under the SIL Open Font License 1.1. License information is included in `assets/fonts/orbitron/OFL.txt`.
+
+Other fonts and resources should be used in accordance with their respective licenses and attribution requirements.
+
+### Formula 1 Disclaimer
+
+Apex Racing is an independent educational and visualization project. It is not affiliated with, endorsed by, or officially associated with Formula 1, FIA, or any Formula 1 team.
+
+Formula 1 names and related marks belong to their respective owners. Racing data and visualizations are provided for educational and informational purposes.
+
+---
+
+## 🔮 Future Improvements
+
+Potential future enhancements include:
+
+- Additional interactive 3D engineering visualizations.
+- More detailed component-level explanations.
+- Expanded historical Formula 1 datasets.
+- Additional racing scenarios and interactive learning experiences.
+- Further accessibility and cross-browser improvements.
+
+These are potential future enhancements, not claims about currently implemented functionality.
+
+---
+
+## 👨‍💻 Author
+
+**Aashish Chippa**
+
+Designed and developed as an interactive Formula 1 engineering and visualization project.
+
+\<p align="left">   \<a href="[https://github.com/Aaryan08-web](https://github.com/Aaryan08-web)">     \<img src="[https://img.shields.io/badge/GitHub-Aaryan08--web-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aaryan08--web-181717?style=for-the-badge\&logo=github)" alt="GitHub Profile">   \</a>   \<a href="[https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)">     \<img src="[https://img.shields.io/badge/Portfolio_Project-APEX_RACING-E10600?style=for-the-badge](https://img.shields.io/badge/Portfolio_Project-APEX_RACING-E10600?style=for-the-badge)" alt="Apex Racing">   \</a> \</p>
+
+---
+
+\<p align="center">   \<strong>APEX RACING\</strong>   \<br>   \<em>Built for the love of speed, engineering, and Formula 1.\</em>   \<br>\<br>   \<a href="[https://apex-racing-f1.vercel.app/](https://apex-racing-f1.vercel.app/)">Visit Live Website ↗\</a> \</p>
