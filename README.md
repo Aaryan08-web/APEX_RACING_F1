@@ -3,8 +3,6 @@
 **Explore the machine. Understand the engineering. Experience the race.**
 
 [![Live Website](https://img.shields.io/badge/VISIT_WEBSITE-E10600?style=for-the-badge&logo=vercel&logoColor=white)](https://apex-racing-f1.vercel.app/)
-[![GitHub Repository](https://img.shields.io/badge/GITHUB-APEX_RACING_F1-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Aaryan08-web/APEX_RACING_F1)
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-AARYAN08--WEB-2563EB?style=for-the-badge)](https://github.com/Aaryan08-web)
 
 ---
 
