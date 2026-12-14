@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Racing — Formula 1 Explained in 3D</title>
+<meta name="description" content="Apex Racing is an unofficial Formula 1 fan website with a live 3D 2026 car. Explore car anatomy, active aero, the power unit, tyres and pit stops, race weekend rules, 2026 teams and standings, the 2027 calendar, champions history, a render gallery, 360° studio and a start-lights reaction game.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:title" content="Apex Racing — Formula 1 Explained in 3D">
+<meta property="og:description" content="Explore a 2026-generation Formula 1 car in interactive 3D alongside race rules, 2026 standings, 2027 calendar, champions history and a start-lights reaction game.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080b'/%3E%3Ccircle cx='18' cy='32' r='6' fill='%23ff2d20'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff2d20'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23ff2d20'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/lib/three.min.js"></script>
+<script defer src="js/data/data.js"></script>
+<script defer src="js/core/utils.js"></script>
+<script defer src="js/three/car.js"></script>
+<script defer src="js/three/stage.js"></script>
+<script defer src="js/features/sections.js"></script>
+<script defer src="js/features/gallery.js"></script>
+<script defer src="js/features/reaction-game.js"></script>
+<script defer src="js/features/rating.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#grid">Skip to main content</a>
+<canvas id="gl" aria-label="Interactive 3D model of a Formula 1 car"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<div id="pre" role="dialog" aria-modal="true" aria-label="Apex Racing intro">
+  <div class="pre-brand">Apex <em>Racing</em></div>
+  <div class="gantry big" id="preLights" aria-hidden="true">
+    <div><i></i><i></i><i></i><i></i></div>
+    <div><i></i><i></i><i></i><i></i></div>
+    <div><i></i><i></i><i></i><i></i></div>
+    <div><i></i><i></i><i></i><i></i></div>
+    <div><i></i><i></i><i></i><i></i></div>
+  </div>
+  <p id="preText" aria-live="polite">Cars on the grid</p>
+  <button type="button" class="nbtn" id="skip">Skip intro</button>
+</div>
+<script>setTimeout(function(){var p=document.getElementById('pre');if(p&&!p.hidden){p.hidden=true;document.body.style.overflow='';}},20000);</script>
+
+<header class="nav">
+  <a class="brand" href="#grid"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Apex Racing</span></a>
+  <nav class="links" aria-label="Chapters">
+    <a href="#car">Car</a>
+    <a href="#aero">Aero</a>
+    <a href="#power">Engine</a>
+    <a href="#tyres">Tyres</a>
+    <a href="#teams">Teams</a>
+    <a href="#season">Season</a>
+    <a href="#history">History</a>
+  </nav>
+  <button type="button" class="nbtn" id="sound" aria-pressed="false">Sound off</button>
+  <button type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Chapter menu" hidden>
+  <button type="button" class="nbtn x" id="menuX">Close</button>
+</div>
+<nav class="rail" id="rail" aria-label="Chapter position"></nav>
+
+<main>
+  <section class="sec" id="grid" data-name="The grid">
+    <div class="col">
+      <div class="kicker">Formula 1, explained in 3D</div>
+      <h1>Apex <em>Racing.</em></h1>
+      <p class="lead">Take apart a 2026-generation Formula 1 car, learn how a race weekend works, and catch up on the champions, teams and tracks. Scroll to start the lap.</p>
+      <div class="row">
+        <a class="btn" href="#car">Explore the car</a>
+        <button type="button" class="btn ghost" data-studio>360° studio</button>
+      </div>
+    </div>
+    <div>
+      <div class="chips">
+        <a href="#car"><b>01</b><span><strong>The machine</strong>Parts, aero, engine, tyres</span></a>
+        <a href="#weekend"><b>02</b><span><strong>The rules</strong>Weekend, points, flags</span></a>
+        <a href="#teams"><b>03</b><span><strong>The championship</strong>Teams, standings, calendar</span></a>
+        <a href="#history"><b>04</b><span><strong>The legacy</strong>Champions and records</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec stage" id="car" data-name="Anatomy">
+    <div class="col">
+      <div class="kicker">01 · Anatomy</div>
+      <h2>Every part earns its weight</h2>
+      <div class="seg" id="parts" role="group" aria-label="Car parts"></div>
+      <div class="panel" aria-live="polite">
+        <h3 id="partName"></h3>
+        <p id="partText" class="small"></p>
+      </div>
+      <div class="stats">
+        <div><b>768</b><span>kg minimum</span></div>
+        <div><b>3.4</b><span>m max wheelbase</span></div>
+        <div><b>1.9</b><span>m width</span></div>
+        <div><b>8</b><span>forward gears</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec right stage" id="aero" data-name="Aerodynamics">
+    <div class="col">
+      <div class="kicker">02 · Aerodynamics</div>
+      <h2>Wings that change shape</h2>
+      <p class="lead">Since 2026 the front and rear flaps move. They lie flat on designated straights to cut drag, then close up to grip the corners. DRS is gone.</p>
+      <div class="seg" role="group" aria-label="Aero mode">
+        <button type="button" data-aero="0" aria-pressed="true">Corner mode</button>
+        <button type="button" data-aero="1" aria-pressed="false">Straight mode</button>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="meter"><span>Downforce</span><i><b id="mDown"></b></i></div>
+        <div class="meter"><span>Drag</span><i><b id="mDrag"></b></i></div>
+        <p class="small mt-sm" id="aeroText"></p>
+      </div>
+      <p class="small"><b>Overtake mode:</b> within one second of the car ahead, extra electrical power unlocks to attack. Bars are illustrative.</p>
+    </div>
+  </section>
+
+  <section class="sec stage" id="power" data-name="Power unit">
+    <div class="col">
+      <div class="kicker">03 · Power unit</div>
+      <h2>Half petrol, half electric</h2>
+      <p class="lead">A 1.6-litre turbocharged V6 running on advanced sustainable fuel, paired with a motor-generator almost three times as strong as before.</p>
+      <div class="split" role="img" aria-label="About 400 kilowatts engine and 350 kilowatts electric">
+        <div class="split-ice">Engine ~400 kW</div>
+        <div class="split-mgu">Electric 350 kW</div>
+      </div>
+      <div class="seg" id="units" role="group" aria-label="Power unit components"></div>
+      <div class="panel" aria-live="polite">
+        <h3 id="unitName"></h3>
+        <p class="small" id="unitText"></p>
+      </div>
+      <div class="seg">
+        <button type="button" id="xray" aria-pressed="true">X-ray view</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec right stage" id="tyres" data-name="Tyres and pit stops">
+    <div class="col">
+      <div class="kicker">04 · Tyres and pit stops</div>
+      <h2>Four patches of rubber</h2>
+      <p class="lead">Pirelli supplies every team with 18-inch tyres. The sidewall colour tells you the compound at a glance.</p>
+      <div class="seg" id="compounds" role="group" aria-label="Tyre compound"></div>
+      <div class="panel" aria-live="polite">
+        <p class="small" id="tyreText"></p>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="pit">Box, box: pit stop</button>
+        <output id="pitTime">0.00s</output>
+      </div>
+      <p class="small">In a dry race each driver must use at least two different slick compounds. The fastest pit stop on record is 1.80 s (McLaren, Qatar 2023).</p>
+    </div>
+  </section>
+
+  <section class="sec wide" id="weekend" data-name="Race weekend">
+    <div class="col">
+      <div class="kicker">05 · The rules</div>
+      <h2>How a weekend works</h2>
+      <div class="seg" role="group" aria-label="Weekend format">
+        <button type="button" data-week="std" aria-pressed="true">Grand Prix weekend</button>
+        <button type="button" data-week="spr" aria-pressed="false">Sprint weekend</button>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="two">
+        <div class="panel">
+          <h3>Qualifying, 22 cars</h3>
+          <ul class="plain small">
+            <li><b>Q1:</b> all 22 run, the slowest 6 are out.</li>
+            <li><b>Q2:</b> 16 run, another 6 are out.</li>
+            <li><b>Q3:</b> the last 10 fight for pole position.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>The race</h3>
+          <ul class="plain small">
+            <li>Distance is the fewest laps that exceed 305 km (Monaco: 260 km).</li>
+            <li>A sprint is about 100 km with no required pit stop.</li>
+            <li>There is no bonus point for fastest lap.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 id="ptsTitle">Grand Prix points</h3>
+        <div class="pts" id="pts"></div>
+      </div>
+      <div class="panel">
+        <h3>Flags</h3>
+        <div class="flags" id="flags"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec stage" id="teams" data-name="Teams and drivers">
+    <div class="col">
+      <div class="kicker">06 · The 2026 grid</div>
+      <h2>11 teams, 22 drivers</h2>
+      <p class="lead">Pick a team to repaint the car.</p>
+      <div class="teamgrid" id="teamgrid"></div>
+      <div class="panel" aria-live="polite">
+        <h3 id="teamName"></h3>
+        <dl id="teamInfo"></dl>
+      </div>
+      <p class="small">Representative team colours, not official liveries.</p>
+    </div>
+  </section>
+
+  <section class="sec wide" id="season" data-name="2026 season">
+    <div class="col">
+      <div class="kicker">07 · 2026 final standings</div>
+      <h2>A new champion at twenty</h2>
+      <div class="hl">
+        <div class="panel">
+          <span class="small">Drivers’ champion</span>
+          <b>Kimi Antonelli</b>
+          <span class="small">442 points, 10 wins. The youngest champion in F1 history.</span>
+        </div>
+        <div class="panel">
+          <span class="small">Constructors’ champion</span>
+          <b>Mercedes</b>
+          <span class="small">736 points and 13 Grand Prix wins.</span>
+        </div>
+        <div class="panel">
+          <span class="small">Season finale, Abu Dhabi</span>
+          <b>Max Verstappen</b>
+          <span class="small">Won the last race and finished second in the championship.</span>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Standings type">
+        <button type="button" data-st="d" aria-pressed="true">Drivers</button>
+        <button type="button" data-st="t" aria-pressed="false">Constructors</button>
+      </div>
+      <div class="panel table-wrap">
+        <table class="table" id="standings"></table>
+      </div>
+      <div>
+        <button type="button" class="nbtn" id="more" aria-expanded="false">Show all drivers</button>
+      </div>
+      <p class="small">After the Abu Dhabi Grand Prix, 6 December 2026, including post-race penalties.</p>
+    </div>
+  </section>
+
+  <section class="sec wide" id="calendar" data-name="2027 calendar">
+    <div class="col">
+      <div class="kicker">08 · Next season</div>
+      <h2>2027: 24 races, 10 sprints</h2>
+      <p class="lead" id="countdown"></p>
+      <div class="seg" role="group" aria-label="Filter races">
+        <button type="button" data-cal="all" aria-pressed="true">All rounds</button>
+        <button type="button" data-cal="spr" aria-pressed="false">Sprint weekends</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <p class="small">Dates are race Sundays from the announced calendar and can change.</p>
+    </div>
+  </section>
+
+  <section class="sec wide" id="history" data-name="History">
+    <div class="col">
+      <div class="kicker">09 · Since 1950</div>
+      <h2>Champions and records</h2>
+      <div class="records">
+        <div class="panel"><b>7</b><strong>Most drivers’ titles</strong><span>Lewis Hamilton and Michael Schumacher</span></div>
+        <div class="panel"><b>106</b><strong>Most race wins</strong><span>Lewis Hamilton, to the end of 2026</span></div>
+        <div class="panel"><b>104</b><strong>Most pole positions</strong><span>Lewis Hamilton</span></div>
+        <div class="panel"><b>16</b><strong>Most constructors’ titles</strong><span>Ferrari</span></div>
+      </div>
+      <div class="seg" id="decades" role="group" aria-label="Decade"></div>
+      <div class="hist">
+        <div class="panel table-wrap">
+          <table class="table" id="champs"></table>
+        </div>
+        <div class="panel">
+          <h3>Turning points</h3>
+          <ul class="time" id="timeline"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wide" id="gallery" data-name="Gallery">
+    <div class="col">
+      <div class="kicker">10 · Gallery</div>
+      <h2>The car from every angle</h2>
+      <p class="lead">Rendered live from the 3D model in your active team colours.</p>
+      <p class="small" id="galNote" hidden>3D gallery renders require WebGL, which is unavailable in this browser.</p>
+      <div class="gal" id="gal"></div>
+      <div>
+        <button type="button" class="btn" data-studio>Open the 360° studio</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="play" data-name="Start line">
+    <div class="col">
+      <div class="kicker">11 · Your turn</div>
+      <h2>Beat the start lights</h2>
+      <p class="lead">Five red lights come on one by one. When they all go out, tap as fast as you can.</p>
+      <div class="gantry" id="lights" aria-hidden="true"></div>
+      <div class="row play-actions">
+        <output id="react">0.000 s</output>
+        <button type="button" class="btn" id="go">Start</button>
+      </div>
+      <p class="small" id="best"></p>
+    </div>
+  </section>
+
+  <section class="end-band" id="rating" aria-labelledby="rateTitle">
+    <div class="rate-wrap">
+      <h2 class="rate-title" id="rateTitle">Enjoyed the Experience?</h2>
+      <p class="small rate-sub">Rate your experience at Apex Racing.</p>
+      <div class="rate-stars" id="rateStars" role="group" aria-label="Star rating">
+        <button type="button" aria-label="Rate 1 out of 5 stars" aria-pressed="false">&#9733;</button>
+        <button type="button" aria-label="Rate 2 out of 5 stars" aria-pressed="false">&#9733;</button>
+        <button type="button" aria-label="Rate 3 out of 5 stars" aria-pressed="false">&#9733;</button>
+        <button type="button" aria-label="Rate 4 out of 5 stars" aria-pressed="false">&#9733;</button>
+        <button type="button" aria-label="Rate 5 out of 5 stars" aria-pressed="false">&#9733;</button>
+      </div>
+      <div class="rate-actions">
+        <button type="button" class="btn rate-submit" id="rateSubmit" disabled>Submit Rating</button>
+        <p class="small rate-status" id="rateStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="signature" aria-label="Creator credit">
+      <span class="sig-label">DESIGNED &amp; DEVELOPED BY</span>
+      <span class="sig-name">AASHISH CHIPPA</span>
+    </div>
+  </section>
+</main>
+
+<div id="studio" role="region" aria-label="360-degree car studio" hidden>
+  <div class="swatches" id="swatches" role="group" aria-label="Car colour"></div>
+  <div class="row studio-actions">
+    <button type="button" class="nbtn" id="sAero" aria-pressed="false">Straight mode</button>
+    <button type="button" class="nbtn" id="sXray" aria-pressed="false">X-ray</button>
+    <button type="button" class="nbtn" id="sSpin" aria-pressed="true">Auto rotate</button>
+    <button type="button" class="btn" id="sExit">Exit studio</button>
+  </div>
+  <p class="small">Drag to rotate. Scroll or pinch to zoom.</p>
+</div>
+
+<div id="light" role="dialog" aria-modal="true" aria-labelledby="lightCap" hidden>
+  <img id="lightImg" alt="">
+  <p id="lightCap" class="light-cap"></p>
+  <div class="row">
+    <button type="button" class="nbtn" id="lPrev">Previous</button>
+    <button type="button" class="nbtn" id="lNext">Next</button>
+    <button type="button" class="btn" id="lClose">Close</button>
+  </div>
+</div>
+
+<div id="nogl" class="panel" role="status">3D graphics are not available in this browser, so the car is hidden. All the guides still work.</div>
+</body>
+</html>
